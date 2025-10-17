@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receitas da Ana</title>
+  <style>
+    /* ======== ESTILO GERAL ======== */
+    :root {
+      --cor-primaria: #f57c00;
+      --cor-secundaria: #ffb74d;
+      --fundo: #fffaf3;
+      --texto: #333;
+      --branco: #fff;
+      --borda: #ddd;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--fundo);
+      color: var(--texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--cor-primaria);
+      color: var(--branco);
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+
+    nav {
+      background: var(--cor-secundaria);
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 0;
+    }
+
+    nav a {
+      color: var(--branco);
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    /* ======== CARDS DE RECEITAS ======== */
+    .receitas {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 20px;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card h2 {
+      color: var(--cor-primaria);
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .card button {
+      background: var(--cor-primaria);
+      border: none;
+      color: var(--branco);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card button:hover {
+      background: #e96c00;
+    }
+
+    /* ======== SEÇÃO DETALHES ======== */
+    section {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 30px;
+    }
+
+    section h3 {
+      color: var(--cor-primaria);
+      margin-bottom: 10px;
+    }
+
+    ul {
+      list-style: disc inside;
+      margin-bottom: 15px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: var(--cor-primaria);
+      color: var(--branco);
+      margin-top: 40px;
+    }
+
+    /* ======== RESPONSIVIDADE ======== */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 1.5rem;
+      }
+
+      .card {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Receitas da Ana 🍰</h1>
+    <p>Comida simples, saborosa e feita com amor</p>
+  </header>
+
+  <nav>
+    <a href="#receitas">Receitas</a>
+    <a href="#sobremesas">Sobremesas</a>
+    <a href="#contato">Contato</a>
+  </nav>
+
+  <main>
+    <h2 id="receitas">Receitas em Destaque</h2>
+    <div class="receitas">
+      <div class="card">
+        <h2>Bolo de Cenoura</h2>
+        <p>Um clássico fofinho com cobertura de chocolate.</p>
+        <button onclick="mostrar('bolo')">Ver receita</button>
+      </div>
+
+      <div class="card">
+        <h2>Panqueca de Frango</h2>
+        <p>Panquecas leves com recheio cremoso de frango.</p>
+        <button onclick="mostrar('panqueca')">Ver receita</button>
+      </div>
+
+      <div class="card">
+        <h2>Macarrão ao Alho e Óleo</h2>
+        <p>Simples, rápido e com um sabor irresistível.</p>
+        <button onclick="mostrar('macarrao')">Ver receita</button>
+      </div>
+    </div>
+
+    <!-- Detalhes das receitas -->
+    <section id="bolo" style="display:none;">
+      <h3>🍰 Bolo de Cenoura</h3>
+      <ul>
+        <li>3 cenouras médias</li>
+        <li>3 ovos</li>
+        <li>2 xícaras de açúcar</li>
+        <li>2 xícaras de farinha de trigo</li>
+        <li>1 colher de fermento</li>
+      </ul>
+      <p>Bata os ingredientes no liquidificador, coloque em forma untada e asse por 40 minutos a 180°C. Cubra com calda de chocolate.</p>
+    </section>
+
+    <section id="panqueca" style="display:none;">
+      <h3>🥞 Panqueca de Frango</h3>
+      <ul>
+        <li>2 ovos</li>
+        <li>1 copo de leite</li>
+        <li>1 xícara de farinha de trigo</li>
+        <li>Recheio: frango desfiado e temperado</li>
+      </ul>
+      <p>Bata os ingredientes da massa, faça as panquecas e recheie com frango. Cubra com molho e leve ao forno por 10 minutos.</p>
+    </section>
+
+    <section id="macarrao" style="display:none;">
+      <h3>🍝 Macarrão ao Alho e Óleo</h3>
+      <ul>
+        <li>200g de macarrão</li>
+        <li>4 dentes de alho picados</li>
+        <li>Azeite e sal a gosto</li>
+      </ul>
+      <p>Cozinhe o macarrão, frite o alho no azeite e misture tudo. Finalize com queijo ralado.</p>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <p>© 2025 Receitas da Ana — Feito com ❤</p>
+  </footer>
+
+  <script>
+    // Mostra e esconde seções de receita
+    function mostrar(id) {
+      document.querySelectorAll("section").forEach(sec => sec.style.display = "none");
+      document.getElementById(id).style.display = "block";
+      window.scrollTo({ top: document.getElementById(id).offsetTop - 20, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
